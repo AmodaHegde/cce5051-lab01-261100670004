@@ -7,11 +7,11 @@ How to fill this in
 - "What happened and why" must be in your own words: 2–5 sentences that explain, not describe.
 -->
 
-- **Name:** TODO
-- **ID:** TODO
-- **Repository:** TODO  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
+- **Name:** AMODA HEGDE
+- **ID:** 261100670004
+- **Repository:** https://github.com/AmodaHegde/cce5051-lab01-261100670004  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
 - **Final commit:** TODO  <!-- `git log -1 --format=%H` of your last commit -->
-- **Git version:** TODO  <!-- `git --version` on the lab machine -->
+- **Git version:** 2.43.0  <!-- `git --version` on the lab machine -->
 
 ---
 
@@ -20,12 +20,26 @@ How to fill this in
 **Conflicted `team.md` (with diff3 markers):**
 
 ```text
-TODO
+amoda@DESKTOP-FOFD0QH:~/cce5051-lab01-sandbox/ex01-handmade$ git lg
+*   ae8cc59 (HEAD -> main) Merge branch 'feature/lead'
+|\
+| * ec86aa9 (feature/lead) Set lead to Asha
+* | 3c3b090 Set lead to Ravi
+|/
+* e8470e8 Add team file
+amoda@DESKTOP-FOFD0QH:~/cce5051-lab01-sandbox/ex01-handmade$ cd $LAB && ./scripts/check.sh ex01
+== ex01 · hand-made merge conflict
+  [PASS] main has a merge commit where both sides changed the same file
+  [PASS] no conflict markers left on main
+  [PASS] no merge in progress and working tree clean
+
+Result: 3 passed, 0 failed  (git 2.43.0)
+amoda@DESKTOP-FOFD0QH:~/cce5051-lab01-261100670004$
 ```
 
-**What base / ours / theirs represented here:** TODO
+**What base / ours / theirs represented here:** Base represents the main before Ravi was mentioned as lead. Ours is the main after Ravi is mentioned as lead. Theirs represents after Asha is mentioned as lead.
 
-**What `git merge --abort` restored and why it was safe:** TODO
+**What `git merge --abort` restored and why it was safe:** git merge --abort takes back head to the state before merge was initiated and conflict came up.
 
 ## Exercise 2 · Multi-file conflicts
 
@@ -38,15 +52,21 @@ TODO
 **My final `total_value`:**
 
 ```python
-TODO
+106.2
 ```
 
-**Why side-picking would have been wrong for `config.ini`:** TODO
+**Why side-picking would have been wrong for `config.ini`:** There are 2 different modes of calculation here, discarding tax/discount does not give a proper calculation.
 
 **`git lg` after the merge and `./scripts/check.sh ex02`:**
 
 ```text
-TODO
+amoda@DESKTOP-FOFD0QH:~/cce5051-lab01-sandbox/ex02-multi-conflict$ git lg
+*   1f67492 (HEAD -> main) Merge branch 'feature/tax'
+|\
+| * a1b1c94 (feature/tax) Add sales tax support
+* | 7991d1f Add percentage discount support
+|/
+* 4920ff2 Initial inventory module
 ```
 
 ## Exercise 3 · Rebase with repeated conflicts
@@ -67,16 +87,22 @@ TODO
 
 | Mode | What it did in this exercise |
 |---|---|
-| `--soft` | TODO |
-| `--mixed` | TODO |
-| `--hard` | TODO |
+| `--soft` | Undo last commit and Retains staging |
+| `--mixed` | Unstages |
+| `--hard` | Resets stage |
 
-**Why the bug fix had to be a revert:** TODO
+**Why the bug fix had to be a revert:** creates a new commit that reverses the changes introduced by the mentioned commit.
 
 **Final `git lg`:**
 
 ```text
-TODO
+amoda@DESKTOP-FOFD0QH:~/cce5051-lab01-sandbox/ex04-undo$ git lg
+* 10dc23d (HEAD -> main, origin/main) Revert "Introduce shouting bug"
+* e5e9730 Add config loader
+* 39ac264 Add docs
+* a160696 Introduce shouting bug
+* 875544b Add farewell module
+* 3fa09cd Add greeting module
 ```
 
 ## Exercise 5 · Disaster recovery with reflog
@@ -84,18 +110,19 @@ TODO
 **The reflog I used (lines I relied on marked with `<==`):**
 
 ```text
-TODO
+git reflog
 ```
 
 **Recovery commands:**
 
 ```bash
-TODO
+git reset --hard HEAD@{1}
+git branch experiment 253625e
 ```
 
-**Why the deleted branch was still recoverable:** TODO
+**Why the deleted branch was still recoverable:** We were able to recover the position of the head and the hash of the position where it was. Thus we could use git reflog to view history and go to that position in histiry.
 
-**One loss the reflog cannot recover:** TODO
+**One loss the reflog cannot recover:** uncommited changes
 
 ## Exercise 6 · Interactive rebase
 
